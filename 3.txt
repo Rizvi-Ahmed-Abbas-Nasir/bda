@@ -1,0 +1,108 @@
+# ============================================
+# 1️⃣ Update packages
+# ============================================
+sudo dnf update -y
+
+# ============================================
+# 2️⃣ Install MongoDB and MongoDB Server
+# ============================================
+sudo dnf install -y mongodb mongodb-server
+
+
+Installed:
+  mongodb.x86_64 0:4.4.6-1.el8
+  mongodb-server.x86_64 0:4.4.6-1.el8
+Complete!
+
+# Start MongoDB service
+sudo systemctl start mongod
+
+# Enable MongoDB service to start on boot
+sudo systemctl enable mongod
+
+Created symlink /etc/systemd/system/multi-user.target.wants/mongod.service → /usr/lib/systemd/system/mongod.service.
+
+
+mongo
+
+
+
+MongoDB shell version v4.4.6
+connecting to: mongodb://127.0.0.1:27017/
+MongoDB server version: 4.4.6
+>
+
+
+use mynosqldb
+
+
+switched to db mynosqldb
+
+db.students.insertOne({ name: "Alice", age: 22, course: "NoSQL", grade: "A" })
+
+
+
+db.students.insertOne({ name: "Alice", age: 22, course: "NoSQL", grade: "A" })
+
+
+
+
+db.students.find()
+
+
+
+
+[
+  {
+    "_id": ObjectId("64f123abc456def789012345"),
+    "name": "Alice",
+    "age": 22,
+    "course": "NoSQL",
+    "grade": "A"
+  }
+]
+
+
+
+
+
+[
+  {
+    "_id": ObjectId("64f123abc456def789012345"),
+    "name": "Alice",
+    "age": 22,
+    "course": "NoSQL",
+    "grade": "A"
+  }
+]
+
+
+
+db.students.insertMany([
+  { name: "Bob", age: 24, course: "NoSQL", grade: "B" },
+  { name: "Clara", age: 21, course: "NoSQL", grade: "A+" }
+])
+
+
+
+
+{
+  "acknowledged" : true,
+  "insertedIds" : [
+    ObjectId("..."),
+    ObjectId("...")
+  ]
+}
+
+
+db.students.find({ grade: { $in: ["A", "A+"] } })
+
+
+[
+  { "_id": ObjectId("..."), "name": "Alice", "age": 22, "course": "NoSQL", "grade": "A" },
+  { "_id": ObjectId("..."), "name": "Clara", "age": 21, "course": "NoSQL", "grade": "A+" }
+]
+
+
+exit
+

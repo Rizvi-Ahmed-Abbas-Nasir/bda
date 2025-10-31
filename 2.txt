@@ -1,0 +1,165 @@
+Use of Sqoop tool to transfer data between Hadoop and relational database servers.
+a. Sqoop - Installation.
+b. To execute basic commands of Hadoop eco system componentSqoop.
+
+
+# ============================================
+# 1️⃣ Update system packages
+# ============================================
+sudo apt update || sudo dnf update -y
+
+# ============================================
+# 2️⃣ Go to /usr/local and download Sqoop
+# ============================================
+cd /usr/local
+sudo wget https://downloads.apache.org/sqoop/1.4.7/sqoop-1.4.7.bin__hadoop-2.6.0.tar.gz
+
+# ============================================
+# 3️⃣ Extract the tar file
+# ============================================
+sudo tar -xvzf sqoop-1.4.7.bin__hadoop-2.6.0.tar.gz
+sudo mv sqoop-1.4.7.bin__hadoop-2.6.0 sqoop
+
+# ============================================
+# 4️⃣ Set Environment Variables
+# ============================================
+echo 'export SQOOP_HOME=/usr/local/sqoop' >> ~/.bashrc
+echo 'export PATH=$PATH:$SQOOP_HOME/bin' >> ~/.bashrc
+echo 'export HADOOP_COMMON_HOME=/usr/local/hadoop' >> ~/.bashrc
+echo 'export HADOOP_MAPRED_HOME=/usr/local/hadoop' >> ~/.bashrc
+source ~/.bashrc
+
+# ============================================
+# 5️⃣ Verify Sqoop installation
+# ============================================
+sqoop version
+
+# ============================================
+# 6️⃣ Download MySQL JDBC Connector
+# ============================================
+cd ~
+wget https://dev.mysql.com/get/Downloads/Connector-J/mysql-connector-java-8.0.29.tar.gz
+tar -xvzf mysql-connector-java-8.0.29.tar.gz
+sudo cp mysql-connector-java-8.0.29/mysql-connector-java-8.0.29.jar /usr/local/sqoop/lib/
+
+# ============================================
+# ✅ Installation Done. Now test
+# ============================================
+sqoop help
+
+
+# ============================================
+# 1️⃣ Start Hadoop services
+# ============================================
+start-dfs.sh
+start-yarn.sh
+jps    # check NameNode, DataNode, ResourceManager, NodeManager are running
+
+# ============================================
+# 2️⃣ Start MySQL service
+# ============================================
+sudo systemctl start mysql
+sudo systemctl enable mysql
+
+
+# ============================================
+# 1️⃣ Start Hadoop services
+# ============================================
+start-dfs.sh
+start-yarn.sh
+jps    # check NameNode, DataNode, ResourceManager, NodeManager are running
+
+# ============================================
+# 2️⃣ Start MySQL service
+# ============================================
+sudo systemctl start mysql
+sudo systemctl enable mysql
+
+
+
+# ============================================
+# 1️⃣ Start Hadoop services
+# ============================================
+start-dfs.sh
+start-yarn.sh
+jps    # check NameNode, DataNode, ResourceManager, NodeManager are running
+
+# ============================================
+# 2️⃣ Start MySQL service
+# ============================================
+sudo systemctl start mysql
+sudo systemctl enable mysql
+
+
+
+# ============================================
+# 3️⃣ Login to MySQL and create database
+# ============================================
+mysql -u root -p
+
+
+CREATE DATABASE company;
+USE company;
+
+CREATE TABLE employees (
+  id INT,
+  name VARCHAR(50),
+  dept VARCHAR(50),
+  salary INT
+);
+
+INSERT INTO employees VALUES
+(1, 'Alice', 'HR', 50000),
+(2, 'Bob', 'IT', 60000),
+(3, 'Charlie', 'Sales', 55000);
+
+SELECT * FROM employees;
+EXIT;
+
+sqoop list-databases \
+--connect jdbc:mysql://localhost:3306/ \
+--username root --password rootpass
+
+
+information_schema
+company
+mysql
+performance_schema
+sys
+
+
+
+
+
+information_schema
+company
+mysql
+performance_schema
+sys
+
+sqoop import \
+--connect jdbc:mysql://localhost/company \
+--username root --password rootpass \
+--table employees \
+--m 1 \
+--target-dir /user/hadoop/employees
+
+
+hdfs dfs -ls /user/hadoop/employees
+hdfs dfs -cat /user/hadoop/employees/part-m-00000
+
+
+USE company;
+CREATE TABLE employees_export (
+  id INT,
+  name VARCHAR(50),
+  dept VARCHAR(50),
+  salary INT
+);
+EXIT;
+sqoop export \
+--connect jdbc:mysql://localhost/company \
+--username root --password rootpass \
+--table employees_export \
+--export-dir /user/hadoop/employees \
+--input-fields-terminated-by ','

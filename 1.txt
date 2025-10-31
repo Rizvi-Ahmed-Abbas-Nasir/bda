@@ -1,0 +1,124 @@
+# Start Hadoop DFS and YARN
+start-dfs.sh
+start-yarn.sh
+
+# Verify Hadoop daemons
+jps     # should show NameNode, DataNode, ResourceManager, NodeManager
+
+# Start MySQL server
+sudo systemctl start mysql
+sudo systemctl enable mysql
+
+
+
+
+mysql -u root -p
+
+
+
+CREATE DATABASE company;
+USE company;
+
+CREATE TABLE employees (
+  id INT,
+  name VARCHAR(50),
+  dept VARCHAR(50),
+  salary INT
+);
+
+INSERT INTO employees VALUES
+(1, 'Alice', 'HR', 50000),
+(2, 'Bob', 'IT', 60000),
+(3, 'Charlie', 'Sales', 55000);
+
+SELECT * FROM employees;
+EXIT;
+
+
+CREATE DATABASE company;
+USE company;
+
+CREATE TABLE employees (
+  id INT,
+  name VARCHAR(50),
+  dept VARCHAR(50),
+  salary INT
+);
+
+INSERT INTO employees VALUES
+(1, 'Alice', 'HR', 50000),
+(2, 'Bob', 'IT', 60000),
+(3, 'Charlie', 'Sales', 55000);
+
+SELECT * FROM employees;
+EXIT;
+
+
+
+
+information_schema
+company
+mysql
+performance_schema
+sys
+employees
+departments
+projects
+
+
+
+sqoop import \
+--connect jdbc:mysql://localhost/company \
+--username root --password rootpass \
+--table employees \
+--m 1 \
+--target-dir /user/hadoop/employees
+
+INFO mapreduce.ImportJobBase: Transferred 1 files with 117 bytes
+
+
+
+hdfs dfs -ls /user/hadoop/employees
+hdfs dfs -cat /user/hadoop/employees/part-m-00000
+
+
+
+
+1,Alice,HR,50000
+2,Bob,IT,60000
+3,Charlie,Sales,55000
+
+
+mysql -u root -p
+USE company;
+
+CREATE TABLE employees_export (
+  id INT,
+  name VARCHAR(50),
+  dept VARCHAR(50),
+  salary INT
+);
+EXIT;
+
+
+
+USE company;
+
+CREATE TABLE employees_export (
+  id INT,
+  name VARCHAR(50),
+  dept VARCHAR(50),
+  salary INT
+);
+EXIT;
+
+
+USE company;
+
+CREATE TABLE employees_export (
+  id INT,
+  name VARCHAR(50),
+  dept VARCHAR(50),
+  salary INT
+);
+EXIT;

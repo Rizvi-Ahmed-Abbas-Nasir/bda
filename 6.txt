@@ -1,0 +1,75 @@
+Theory
+
+A Bloom Filter is a space-efficient probabilistic data structure used to test whether an element is a member of a set.
+It can return false positives but never false negatives.
+This means it may incorrectly say an element exists, but it will never miss an element that truly exists.
+
+
+
+import hashlib
+
+class BloomFilter:
+    def __init__(self, size=1000, hash_count=3):
+        self.size = size
+        self.hash_count = hash_count
+        self.bit_array = [0] * size
+
+    def _hashes(self, item):
+        # Generate multiple hash values using MD5
+        for i in range(self.hash_count):
+            digest = hashlib.md5(f"{item}{i}".encode()).hexdigest()
+            yield int(digest, 16) % self.size
+
+    def add(self, item):
+        # Set bits at hashed positions to 1
+        for h in self._hashes(item):
+            self.bit_array[h] = 1
+
+    def check(self, item):
+        # Check if all bits are set for the given item
+        return all(self.bit_array[h] for h in self._hashes(item))
+
+
+# Main Program
+bf = BloomFilter()
+
+while True:
+    action = input("Enter 'add' to insert, 'check' to query, or 'exit': ").strip().lower()
+    if action == "exit":
+        break
+
+    item = input("Enter item: ").strip()
+
+    if action == "add":
+        bf.add(item)
+        print(f"'{item}' added.")
+    elif action == "check":
+        print(f"'{item}' is", "probably in set." if bf.check(item) else "definitely NOT in set.")
+    else:
+        print("Invalid action. Try again.")
+
+
+
+
+python3 bloom_filter.py
+
+
+
+
+Enter 'add' to insert, 'check' to query, or 'exit': add
+Enter item: apple
+'apple' added.
+
+Enter 'add' to insert, 'check' to query, or 'exit': add
+Enter item: banana
+'banana' added.
+
+Enter 'add' to insert, 'check' to query, or 'exit': check
+Enter item: apple
+'apple' is probably in set.
+
+Enter 'add' to insert, 'check' to query, or 'exit': check
+Enter item: mango
+'mango' is definitely NOT in set.
+
+Enter 'add' to insert, 'check' to query, or 'exit': exit

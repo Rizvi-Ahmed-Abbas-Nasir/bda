@@ -1,0 +1,29 @@
+sudo systemctl start neo4j
+sudo systemctl enable neo4j
+
+
+Username: neo4j
+Password: neo4j
+
+
+
+CREATE (p1:Person {name: "Rizvi", role: "Developer"});
+CREATE (p2:Person {name: "Sara", role: "Designer"});
+CREATE (p3:Person {name: "Arjun", role: "Manager"});
+
+
+MATCH (a:Person {name: "Rizvi"}), (b:Person {name: "Sara"})
+CREATE (a)-[:WORKS_WITH]->(b);
+
+MATCH (a:Person {name: "Arjun"}), (b:Person {name: "Rizvi"})
+CREATE (a)-[:MANAGES]->(b);
+
+
+
+
+MATCH (n) RETURN n;
+
+
+
+
+MATCH (a)-[r]->(b) RETURN a, r, b;

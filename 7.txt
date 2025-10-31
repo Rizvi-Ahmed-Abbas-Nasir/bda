@@ -1,0 +1,94 @@
+To perform basic DataFrame creation, transformation, and aggregation operations using Apache PySpark.
+
+⚙️ Software Requirements
+
+Python 3.x
+
+Apache Spark (PySpark)
+
+Java (for Spark runtime)
+
+from pyspark.sql import SparkSession
+from pyspark.sql import functions as F
+
+# Start Spark Session
+spark = SparkSession.builder.appName("ShortPySparkExample").getOrCreate()
+
+# Sample Data
+data = [
+    ("u1", "Phone", "Electronics", 699.0, 1, "North"),
+    ("u2", "Headphones", "Electronics", 199.5, 2, "South"),
+    ("u3", "Chair", "Furniture", 89.99, 4, "West"),
+    ("u4", "Table", "Furniture", 150.0, 1, "East"),
+    ("u5", "Monitor", "Electronics", 249.99, 2, "North")
+]
+
+cols = ["user_id", "product", "category", "price", "quantity", "region"]
+
+# Create DataFrame
+df = spark.createDataFrame(data, cols)
+
+# Add total_value column
+df = df.withColumn("total_value", F.col("price") * F.col("quantity"))
+
+print("Initial Data:")
+df.show()
+
+# Aggregation: Total sales and average price per category
+sales_by_cat = df.groupBy("category") \
+    .agg(
+        F.sum("total_value").alias("total_sales"),
+        F.avg("price").alias("avg_price")
+    )
+
+print("Sales by Category:")
+sales_by_cat.show()
+
+# Top products by total sales
+top_products = df.groupBy("product") \
+    .agg(F.sum("total_value").alias("sales")) \
+    .orderBy(F.desc("sales"))
+
+print("Top Products:")
+top_products.show()
+
+# Stop Spark
+spark.stop()
+
+
+
+cd ~/pyspark_projects
+
+
+spark-submit pyspark_example.py
+
+
+Initial Data:
++--------+-----------+------------+------+--------+------+------------+
+|user_id |product    |category    |price |quantity|region|total_value|
++--------+-----------+------------+------+--------+------+------------+
+|u1      |Phone      |Electronics |699.0 |1       |North |699.0       |
+|u2      |Headphones |Electronics |199.5 |2       |South |399.0       |
+|u3      |Chair      |Furniture   |89.99 |4       |West  |359.96      |
+|u4      |Table      |Furniture   |150.0 |1       |East  |150.0       |
+|u5      |Monitor    |Electronics |249.99|2       |North |499.98      |
++--------+-----------+------------+------+--------+------+------------+
+
+Sales by Category:
++------------+-----------+------------------+
+|category    |total_sales|avg_price         |
++------------+-----------+------------------+
+|Electronics |1597.98    |382.83            |
+|Furniture   |509.96     |119.995           |
++------------+-----------+------------------+
+
+Top Products:
++-----------+-------+
+|product    |sales  |
++-----------+-------+
+|Phone      |699.0  |
+|Monitor    |499.98 |
+|Headphones |399.0  |
+|Chair      |359.96 |
+|Table      |150.0  |
++-----------+-------+

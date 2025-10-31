@@ -1,0 +1,117 @@
+
+🎯 Aim
+
+To visualize data using various R plotting functions such as bar plot, boxplot, line chart, pie chart, and scatter plot.
+
+⚙️ Software Required
+
+R or RStudio
+
+Built-in datasets (mtcars, iris)
+
+
+
+
+# Load sample data
+data(mtcars)
+data(iris)
+
+# 1️⃣ Bar Plot - Count of Cylinders
+barplot(
+  table(mtcars$cyl),
+  main = "Car Count by Cylinders",
+  xlab = "Cylinders",
+  ylab = "Count",
+  col = "orange"
+)
+
+# 2️⃣ Boxplot - MPG across Cylinders
+boxplot(
+  mpg ~ cyl, data = mtcars,
+  main = "MPG by Cylinder Count",
+  xlab = "Cylinders",
+  ylab = "Miles per Gallon",
+  col = c("lightblue", "lightgreen", "lightpink")
+)
+
+# 3️⃣ Line Chart - MPG Trend across Cars
+plot(
+  mtcars$mpg, type = "o",
+  main = "MPG Trend Across Cars",
+  xlab = "Car Index",
+  ylab = "Miles per Gallon",
+  col = "blue", pch = 16
+)
+
+# 4️⃣ Pie Chart - Proportion of Cylinders
+cyl_count <- table(mtcars$cyl)
+pie(
+  cyl_count,
+  main = "Cylinder Distribution",
+  col = c("yellow", "skyblue", "lightgreen")
+)
+
+# 5️⃣ Scatter Plot with Groups (Iris dataset)
+plot(
+  iris$Sepal.Length, iris$Sepal.Width,
+  col = iris$Species,
+  pch = 19,
+  main = "Sepal Length vs Width (Iris)",
+  xlab = "Sepal Length",
+  ylab = "Sepal Width"
+)
+legend(
+  "topright",
+  legend = levels(iris$Species),
+  col = 1:3,
+  pch = 19
+)
+
+
+
+
+▶️ How to Run
+
+Open RStudio or R GUI.
+
+Copy-paste the above code into the script editor.
+
+Click Run All (Ctrl + Shift + Enter).
+
+You’ll see five plots displayed sequentially.
+
+📊 Expected Output (Visuals)
+1️⃣ Bar Plot – Car Count by Cylinders
+
+Displays the number of cars grouped by 4, 6, and 8 cylinders.
+🟧 Orange bars represent count frequency.
+
+2️⃣ Boxplot – MPG by Cylinder Count
+
+Shows miles per gallon (mpg) distribution for each cylinder group.
+Blue/green/pink boxes display variance and median values.
+
+3️⃣ Line Chart – MPG Trend Across Cars
+
+A blue line with dots indicating each car’s MPG trend sequentially.
+
+4️⃣ Pie Chart – Cylinder Distribution
+
+A colored pie chart showing proportion of cars with 4, 6, and 8 cylinders.
+
+5️⃣ Scatter Plot – Sepal Length vs Width (Iris Dataset)
+
+Points colored by species (Setosa, Versicolor, Virginica).
+Legend on the top-right distinguishes species.
+
+🧭 Explanation
+
+barplot() → Displays count-based comparisons.
+
+boxplot() → Compares data distribution between groups.
+
+plot() with type="o" → Creates a combined line and point chart.
+
+pie() → Shows proportions visually.
+
+plot() with color mapping → Represents multi-class relationships visually.
